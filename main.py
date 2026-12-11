@@ -1,4 +1,5 @@
 from fastapi import FastAPI, UploadFile, File, Form, HTTPException
+from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 from pypdf import PdfReader
 from dotenv import load_dotenv
@@ -39,11 +40,6 @@ def extract_pdf_text(pdf_bytes: bytes) -> str:
     if not cleaned:
         raise HTTPException(status_code=400, detail="Could not extract text from the uploaded PDF.")
     return cleaned
-
-
-@app.get("/")
-def home():
-    return {"message": "Hello Rennuu! Your AI Mock Interviewer server is ALIVE!"}
 
 
 @app.post("/parse-resume")
@@ -176,3 +172,5 @@ async def evaluate_answer(payload: EvaluateAnswerRequest):
         return {"evaluation": evaluation_data}
     except Exception as e:
         raise HTTPException(status_code=502, detail=f"AI service error: {str(e)}")
+
+app.mount("/", StaticFiles(directory="frontend", html=True), name="frontend")

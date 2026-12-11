@@ -1,4 +1,6 @@
-const API_BASE_URL = "http://127.0.0.1:8000";
+const API_BASE_URL = window.location.origin.includes("127.0.0.1") || window.location.origin.includes("localhost")
+  ? "http://127.0.0.1:8000"
+  : "";
 
 const resumeFileInput = document.getElementById("resumeFile");
 const jobDescriptionInput = document.getElementById("jobDescription");
