@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Mock Interviewer & Resume Matcher</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <h1>AI Mock Interviewer & Resume Matcher</h1>
+      <p>Upload your PDF resume and paste a job description to analyze skill fit and practice tailored interview questions.</p>
+    </header>
+
+    <!-- Step 1: Input Form Card -->
+    <section class="card">
+      <h2>1. Upload Resume & Job Description</h2>
+      <div class="form-group">
+        <label for="resumeFile">Resume (PDF only)</label>
+        <input type="file" id="resumeFile" accept=".pdf" />
+      </div>
+
+      <div class="form-group">
+        <label for="jobDescription">Target Job Description</label>
+        <textarea
+          id="jobDescription"
+          rows="6"
+          placeholder="Paste the internship or job description here..."
+        ></textarea>
+      </div>
+
+      <div class="button-row">
+        <button id="analyzeBtn" class="btn primary">Analyze Resume Fit</button>
+        <button id="questionsBtn" class="btn secondary">Generate Interview Questions</button>
+      </div>
+
+      <p id="statusMessage" class="status-msg"></p>
+    </section>
+
+    <!-- Step 2: Resume Analysis Results (Hidden until loaded) -->
+    <section id="analysisSection" class="card hidden">
+      <h2>2. Resume Match Report</h2>
+      <div class="score-box">
+        <span class="score-label">Match Score</span>
+        <span id="matchScore" class="score-value">0%</span>
+      </div>
+
+      <div class="skills-grid">
+        <div>
+          <h3>Matched Skills</h3>
+          <div id="matchedSkills" class="badge-list"></div>
+        </div>
+        <div>
+          <h3>Missing Skills</h3>
+          <div id="missingSkills" class="badge-list"></div>
+        </div>
+      </div>
+
+      <div class="tips-box">
+        <h3>Actionable Improvement Tips</h3>
+        <ul id="improvementTips"></ul>
+      </div>
+    </section>
+
+    <!-- Step 3: Mock Interview Practice (Hidden until generated) -->
+    <section id="interviewSection" class="card hidden">
+      <h2>3. Tailored Mock Interview</h2>
+      <div id="questionsContainer"></div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

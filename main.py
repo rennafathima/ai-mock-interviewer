@@ -21,7 +21,6 @@ client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
 
 app = FastAPI(title="AI Mock Interviewer API")
 
-# Allow HTML/CSS/JS frontend pages to call this FastAPI backend
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
